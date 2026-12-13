@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guide Realm makes step-by-step YouTube tutorials for websites, apps, and everyday tech.">
+  <title>Guide Realm | Step-by-step tech tutorials</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f8f2;
+      --ink: #14241d;
+      --muted: #4d5e54;
+      --forest: #162b22;
+      --lime: #d8fa7b;
+      --line: #dce2d8;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #38734a; outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar .wrap, footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.06em; }
+    .brand-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--forest); color: var(--lime); }
+    .play { display: inline-block; width: 0; height: 0; border-block: .36em solid transparent; border-left: .57em solid currentColor; margin-left: .14em; }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 650; }
+    nav a:hover, .all-videos:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; padding-block: 62px 68px; }
+    .audience { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 750; }
+    .audience::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #73a83c; }
+    h1 { margin-block: 17px; font-size: clamp(48px, 6.25vw, 87px); line-height: .98; letter-spacing: -.075em; font-weight: 830; }
+    .hero-copy > p:not(.audience) { max-width: 44ch; color: var(--muted); font-size: clamp(16px, 1.8vw, 19px); line-height: 1.58; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 25px;
+      padding: 13px 18px;
+      border-radius: 9px;
+      color: var(--lime);
+      background: var(--forest);
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .button:hover { background: #284a36; }
+    .hero-art {
+      isolation: isolate;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: 348px;
+      border-radius: 22px;
+      color: var(--lime);
+      background:
+        radial-gradient(ellipse at 55% 74%, #416f46 0%, transparent 66%),
+        radial-gradient(circle, #6f907366 1px, transparent 1.3px) 0 0 / 18px 18px,
+        var(--forest);
+    }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; z-index: -1; width: 74%; aspect-ratio: 1; border: 1px solid #c1ea8e4d; border-radius: 50%; }
+    .hero-art::after { width: 92%; }
+    .player {
+      width: 67%;
+      padding: 13px;
+      border: 1px solid #819f80;
+      border-radius: 16px;
+      background: #203a2e;
+      box-shadow: 0 26px 45px #09181088;
+      transform: rotate(-7deg);
+    }
+    .player-screen { display: grid; place-items: center; aspect-ratio: 1.83; border-radius: 8px; background: radial-gradient(ellipse at 60% 100%, #f3ffc6, transparent 64%), #b8e565; color: var(--forest); }
+    .player-play { display: grid; place-items: center; width: clamp(47px, 7vw, 82px); aspect-ratio: 1; border: 1px solid #314d3280; border-radius: 50%; font-size: clamp(27px, 3.5vw, 49px); }
+    .player-track { height: 4px; margin: 13px 2px 2px; border-radius: 3px; background: linear-gradient(90deg, var(--lime) 63%, #6c866d 63%); }
+
+    .tutorials { padding-block: 32px 56px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 23px; }
+    h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.063em; line-height: 1.1; }
+    .all-videos { color: #375d3d; font-size: 14px; font-weight: 750; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .card:hover { border-color: #779878; box-shadow: 0 6px 20px #14241d13; }
+    .thumbnail { position: relative; display: grid; place-items: center; height: 136px; }
+    .web { color: #254734; background: #dcecc7; }
+    .code { color: #473b6d; background: #e6dff8; }
+    .sheet { color: #1d5149; background: #d4eee7; }
+    .thumbnail-art { display: grid; place-items: center; width: 130px; height: 77px; border: 2px solid currentColor; border-radius: 10px; background: #ffffff55; box-shadow: 5px 6px 0 #14241d22; font: 800 31px ui-monospace, Consolas, monospace; transform: rotate(-6deg); }
+    .web .thumbnail-art { padding-top: 11px; background: linear-gradient(currentColor 12px, transparent 12px), #ffffff55; }
+    .sheet .thumbnail-art::before { content: ""; width: 70px; height: 40px; border: 1px solid currentColor; background: linear-gradient(to bottom, #1d51494d 10px, transparent 10px), repeating-linear-gradient(to right, transparent 0 22px, #1d514970 22px 23px), repeating-linear-gradient(to bottom, transparent 0 9px, #1d514970 9px 10px); }
+    .thumbnail .play-chip { position: absolute; right: 11px; bottom: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; }
+    .card-copy { padding: 16px 17px 18px; }
+    .category { color: var(--muted); font-size: 12px; font-weight: 750; }
+    h3 { margin-top: 5px; font-size: clamp(17px, 1.75vw, 21px); line-height: 1.25; letter-spacing: -.035em; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    footer .wrap { min-height: 62px; font-size: 13px; }
+
+    @media (max-width: 850px) {
+      .hero { gap: 30px; padding-block: 48px; }
+      .hero-art { min-height: 290px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 36px); }
+      .topbar .wrap { min-height: 64px; }
+      nav { gap: 14px; font-size: 13px; }
+      .brand { font-size: 19px; }
+      .brand-icon { width: 27px; height: 27px; }
+      .hero { grid-template-columns: 1fr; padding-block: 38px; }
+      .hero-art { min-height: 0; aspect-ratio: 1.48; }
+      .player { width: 60%; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><span class="play"></span></span>Guide Realm</a>
+      <nav aria-label="Main navigation">
+        <a href="#tutorials">Tutorials</a>
+        <a href="https://www.youtube.com/@GuideRealmVideos">YouTube <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="audience">2 million+ YouTube subscribers</p>
+        <h1 id="hero-title">Tech made<br>simple.</h1>
+        <p>We make step-by-step YouTube tutorials for the apps, websites, and devices you use every day.</p>
+        <a class="button" href="https://www.youtube.com/@GuideRealmVideos"><span class="play" aria-hidden="true"></span>Watch on YouTube</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="player">
+          <div class="player-screen"><span class="player-play"><span class="play"></span></span></div>
+          <div class="player-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tutorials" id="tutorials" aria-labelledby="tutorials-title">
+      <div class="section-head">
+        <h2 id="tutorials-title">Featured tutorials</h2>
+        <a class="all-videos" href="https://www.youtube.com/@GuideRealmVideos/videos">See all videos <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://www.youtube.com/watch?v=_Lvan4OdfPU">
+          <div class="thumbnail web" aria-hidden="true"><span class="thumbnail-art">www.</span><span class="play-chip"><span class="play"></span></span></div>
+          <div class="card-copy"><p class="category">Websites</p><h3>Publish your website for free</h3></div>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=bVExwUXlkNo">
+          <div class="thumbnail code" aria-hidden="true"><span class="thumbnail-art">&lt;/&gt;</span><span class="play-chip"><span class="play"></span></span></div>
+          <div class="card-copy"><p class="category">Coding</p><h3>Use Codex in VS Code</h3></div>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=HO_oGOYrP3k">
+          <div class="thumbnail sheet" aria-hidden="true"><span class="thumbnail-art"></span><span class="play-chip"><span class="play"></span></span></div>
+          <div class="card-copy"><p class="category">Productivity</p><h3>Create a table in Excel</h3></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>Guide Realm</span><a href="https://www.youtube.com/@GuideRealmVideos?sub_confirmation=1">Subscribe on YouTube <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
